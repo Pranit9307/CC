@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBlog - Dynamic Articles & Insights</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">TechBlog</h1>
+            <p class="tagline">Dynamic Articles & Tech Insights</p>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="darkModeToggle">🌙 Dark Mode</button>
+                <button class="btn btn-secondary" id="searchToggle">🔍 Search</button>
+            </div>
+            <div class="search-container" id="searchContainer">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search articles...">
+                <button class="btn btn-primary" id="searchBtn">Search</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <main class="articles-section">
+                <div class="section-header">
+                    <h2>Latest Articles</h2>
+                    <div class="view-controls">
+                        <button class="btn btn-small" id="gridViewBtn">📋 Grid</button>
+                        <button class="btn btn-small active" id="listViewBtn">📄 List</button>
+                        <select class="sort-select" id="sortSelect">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="title">Title A-Z</option>
+                            <option value="author">Author A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="category-filters" id="categoryFilters">
+                    <button class="category-btn active" data-category="all">All Articles</button>
+                </div>
+
+                <div id="articlesContainer" class="articles-list">
+                    <!-- Articles will be dynamically inserted here -->
+                </div>
+
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be dynamically inserted here -->
+                </div>
+            </main>
+
+            <aside class="sidebar">
+                <div class="new-article-widget">
+                    <h3 class="widget-title">Write New Article</h3>
+                    <button class="btn btn-primary" id="toggleNewArticle">✏️ Create Article</button>
+                    
+                    <div class="new-article-form" id="newArticleForm">
+                        <form id="articleForm">
+                            <div class="form-group">
+                                <label class="form-label">Title</label>
+                                <input type="text" class="form-input" id="articleTitle" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Author</label>
+                                    <input type="text" class="form-input" id="articleAuthor" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Category</label>
+                                    <select class="form-input" id="articleCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="AI & Machine Learning">AI & Machine Learning</option>
+                                        <option value="Web Development">Web Development</option>
+                                        <option value="Cybersecurity">Cybersecurity</option>
+                                        <option value="Mobile Development">Mobile Development</option>
+                                        <option value="Data Science">Data Science</option>
+                                        <option value="DevOps">DevOps</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Content</label>
+                                <textarea class="form-textarea" id="articleContent" required placeholder="Write your article content here..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tags (comma-separated)</label>
+                                <input type="text" class="form-input" id="articleTags" placeholder="javascript, tutorial, beginner">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">📝 Publish Article</button>
+                                <button type="button" class="btn btn-secondary" id="previewArticle">👀 Preview</button>
+                                <button type="button" class="btn btn-secondary" id="saveDraft">💾 Save Draft</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="categories-widget">
+                    <h3 class="widget-title">Categories</h3>
+                    <ul class="category-list" id="categoriesList">
+                        <!-- Categories will be dynamically populated -->
+                    </ul>
+                </div>
+
+                <div class="stats-widget">
+                    <h3 class="widget-title">Blog Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalArticles">0</div>
+                            <div class="stat-label">Articles</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalComments">0</div>
+                            <div class="stat-label">Comments</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalCategories">0</div>
+                            <div class="stat-label">Categories</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <section class="comments-section">
+            <div class="comments-header">
+                <h2 class="comments-title">💬 Comments & Discussions</h2>
+                <div class="comments-controls">
+                    <button class="btn btn-secondary" id="showAllComments">Show All</button>
+                    <button class="btn btn-secondary" id="showRecentComments">Recent Only</button>
+                </div>
+            </div>
+            
+            <div class="comment-form">
+                <h3 color="black" class="te">💭 Share Your Thoughts</h3>
+                <form id="commentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-input" id="commentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" id="commentEmail" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Select Article</label>
+                        <select class="form-input" id="commentArticle" required>
+                            <option value="">Choose an article...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Comment</label>
+                        <textarea class="form-textarea" id="commentContent" required placeholder="What are your thoughts?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">💬 Post Comment</button>
+                        <button type="button" class="btn btn-secondary" id="clearComment">🗑️ Clear</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="commentsContainer">
+                <!-- Comments will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Modal for article preview -->
+        <div class="modal" id="previewModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Article Preview</h3>
+                    <button class="modal-close" id="closePreview">&times;</button>
+                </div>
+                <div class="modal-body" id="previewContent">
+                    <!-- Preview content will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast notifications -->
+        <div class="toast-container" id="toastContainer">
+            <!-- Toast notifications will be inserted here -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
